@@ -7,12 +7,7 @@ import SitePage from './SitePage'
 import './style.css'
 
 const Experience = lazy(() => import('./Experience'))
-const connection = navigator.connection
-const compactModel = connection?.saveData === true
-  || ['slow-2g', '2g', '3g'].includes(connection?.effectiveType)
-  || window.matchMedia('(pointer: coarse) and (max-width: 760px)').matches
-  || navigator.deviceMemory <= 4
-  || navigator.hardwareConcurrency <= 4
+const compactModel = navigator.connection?.saveData === true
 const modelFile = compactModel ? 'starry-night-lite.glb' : 'starry-night.glb'
 const modelUrl = import.meta.env.BASE_URL + 'models/' + modelFile
 
