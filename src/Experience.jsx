@@ -297,7 +297,7 @@ export default function Experience(props) {
         <Suspense fallback={null}>
           <World {...props} onReady={setReady} menuButtons={menuButtons} handleMenuKeys={handleMenuKeys} />
         </Suspense>
-        <NightBloom compact={props.mobile || props.compactModel} />
+        <NightBloom compact={props.mobile} />
       </Canvas>
       {!ready && <ModelLoading />}
     </div>

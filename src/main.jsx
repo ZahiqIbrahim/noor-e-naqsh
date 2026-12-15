@@ -7,9 +7,7 @@ import SitePage from './SitePage'
 import './style.css'
 
 const Experience = lazy(() => import('./Experience'))
-const compactModel = navigator.connection?.saveData === true
-const modelFile = compactModel ? 'starry-night-lite.glb' : 'starry-night.glb'
-const modelUrl = import.meta.env.BASE_URL + 'models/' + modelFile
+const modelUrl = import.meta.env.BASE_URL + 'models/starry-night.glb'
 
 const readPath = () => window.location.hash.slice(1) || '/'
 const isScenePage = path => path === '/' || path === '/our-work'
@@ -63,7 +61,7 @@ function Exhibition({ home }) {
         <SceneBoundary>
           <Suspense fallback={<div className="model-loading" role="status">Loading diorama…</div>}>
             <Experience active={active} visit={visit} select={select} mobile={mobile}
-              reducedMotion={reducedMotion} compactModel={compactModel} modelUrl={modelUrl} />
+              reducedMotion={reducedMotion} modelUrl={modelUrl} />
           </Suspense>
         </SceneBoundary>
       </div>
